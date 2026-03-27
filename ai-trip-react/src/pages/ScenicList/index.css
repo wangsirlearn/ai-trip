@@ -1,0 +1,47 @@
+.scenic-list-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.scenic-list-page .page-header {
+  margin-bottom: 24px;
+}
+
+.scenic-list-page .page-header h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 0 8px;
+  color: #303133;
+}
+
+.scenic-list-page .page-header p {
+  color: #909399;
+  margin: 0;
+  font-size: 14px;
+}
+
+.scenic-list-page .filter-section {
+  margin-bottom: 24px;
+  display: flex;
+  gap: 16px;
+}
+
+.scenic-list .card-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.scenic-list-page .pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+  .scenic-list .card-list {
+    grid-template-columns: 1fr;
+  }
+}

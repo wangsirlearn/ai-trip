@@ -1,0 +1,12 @@
+// 页面组件导出
+export { default as Home } from './Home'
+export { default as Login } from './Login'
+export { default as HotelList } from './HotelList'
+export { default as HotelDetail } from './HotelDetail'
+export { default as ScenicList } from './ScenicList'
+export { default as ScenicDetail } from './ScenicDetail'
+export { default as OrderList } from './OrderList'
+export { default as Search } from './Search'
+export { default as Merchant } from './Merchant'
+export { default as Chat } from './Chat'
+export { default as Profile } from './Profile'

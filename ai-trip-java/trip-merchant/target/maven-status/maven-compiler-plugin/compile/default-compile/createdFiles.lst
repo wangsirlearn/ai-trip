@@ -1,0 +1,6 @@
+com\trip\merchant\entity\Merchant.class
+com\trip\merchant\MerchantApplication.class
+com\trip\merchant\service\impl\MerchantServiceImpl.class
+com\trip\merchant\service\MerchantService.class
+com\trip\merchant\controller\MerchantController.class
+com\trip\merchant\mapper\MerchantMapper.class

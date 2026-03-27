@@ -1,0 +1,8 @@
+com\trip\hotel\service\HotelService.class
+com\trip\hotel\controller\HotelController.class
+com\trip\hotel\mapper\HotelMapper.class
+com\trip\hotel\entity\Room.class
+com\trip\hotel\service\impl\HotelServiceImpl.class
+com\trip\hotel\HotelApplication.class
+com\trip\hotel\mapper\RoomMapper.class
+com\trip\hotel\entity\Hotel.class

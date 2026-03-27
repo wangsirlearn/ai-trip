@@ -1,0 +1,103 @@
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.login-container {
+  width: 400px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-header .logo-icon {
+  font-size: 40px;
+  margin-right: 8px;
+}
+
+.login-header .logo-text {
+  font-size: 28px;
+  font-weight: bold;
+  color: #667eea;
+}
+
+.login-tabs .el-tabs__header {
+  margin-bottom: 20px;
+}
+
+.login-tabs .el-tabs__nav-wrap::after {
+  height: 1px;
+}
+
+.login-tabs .el-tabs__item {
+  font-size: 16px;
+}
+
+.login-tabs .el-tabs__item.is-active {
+  color: #667eea;
+  font-weight: bold;
+}
+
+.login-tabs .el-tabs__active-bar {
+  background-color: #667eea;
+}
+
+.login-form {
+  margin-top: 20px;
+}
+
+.login-form .el-form-item {
+  margin-bottom: 20px;
+}
+
+.login-form .el-input__wrapper {
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+
+.submit-btn {
+  width: 100%;
+  height: 44px;
+  font-size: 16px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+}
+
+.submit-btn:hover {
+  opacity: 0.9;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #ebeef5;
+}
+
+.login-footer a {
+  color: #909399;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.login-footer a:hover {
+  color: #667eea;
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    width: 100%;
+    padding: 30px 20px;
+  }
+}

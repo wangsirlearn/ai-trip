@@ -1,0 +1,41 @@
+.order-list-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.order-list-page .page-header {
+  margin-bottom: 24px;
+}
+
+.order-list-page .page-header h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 0 8px;
+  color: #303133;
+}
+
+.order-list-page .page-header p {
+  color: #909399;
+  margin: 0;
+  font-size: 14px;
+}
+
+.order-list-page .filter-section {
+  margin-bottom: 24px;
+  display: flex;
+  gap: 16px;
+}
+
+.order-list-page .card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order-list-page .pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}

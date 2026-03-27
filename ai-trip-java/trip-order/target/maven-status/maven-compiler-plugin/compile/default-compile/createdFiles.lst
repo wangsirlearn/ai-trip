@@ -1,0 +1,6 @@
+com\trip\order\entity\Order.class
+com\trip\order\OrderApplication.class
+com\trip\order\controller\OrderController.class
+com\trip\order\mapper\OrderMapper.class
+com\trip\order\service\impl\OrderServiceImpl.class
+com\trip\order\service\OrderService.class

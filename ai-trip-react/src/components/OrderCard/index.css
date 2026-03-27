@@ -1,0 +1,118 @@
+.order-card {
+  margin-bottom: 16px;
+  border-radius: 12px;
+}
+
+.order-card .el-card__body {
+  padding: 0;
+}
+
+.order-card .card-content {
+  padding: 16px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ebeef5;
+  margin-bottom: 12px;
+}
+
+.order-no {
+  display: flex;
+  align-items: center;
+  color: #909399;
+  font-size: 13px;
+}
+
+.type-icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.order-info {
+  flex: 1;
+}
+
+.order-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin: 0 0 8px;
+  color: #303133;
+}
+
+.order-detail {
+  display: flex;
+  gap: 16px;
+  color: #909399;
+  font-size: 13px;
+}
+
+.order-amount {
+  text-align: right;
+}
+
+.amount-label {
+  display: block;
+  color: #909399;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.amount-value {
+  color: #f56c6c;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #ebeef5;
+  margin-top: 12px;
+}
+
+.order-time {
+  color: #909399;
+  font-size: 12px;
+}
+
+.order-actions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .card-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .order-amount {
+    text-align: left;
+  }
+
+  .card-footer {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .order-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

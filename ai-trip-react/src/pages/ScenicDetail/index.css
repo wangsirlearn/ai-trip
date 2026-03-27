@@ -1,0 +1,177 @@
+.scenic-detail-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* 景点图片 */
+.scenic-images {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.scenic-images .main-image {
+  position: relative;
+  flex: 1;
+  height: 400px;
+}
+
+.scenic-images .main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scenic-images .level-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-size: 14px;
+}
+
+.scenic-images .sub-images {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 200px;
+}
+
+.scenic-images .sub-images img {
+  width: 100%;
+  height: calc(50% - 4px);
+  object-fit: cover;
+}
+
+/* 内容区 */
+.scenic-content {
+  display: flex;
+  gap: 24px;
+}
+
+/* 左侧信息 */
+.scenic-info {
+  flex: 1;
+}
+
+.scenic-info .info-header {
+  margin-bottom: 20px;
+}
+
+.scenic-info .info-header h1 {
+  font-size: 28px;
+  margin: 0 0 12px;
+  color: #303133;
+}
+
+.scenic-info .rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.scenic-info .rating .score {
+  font-size: 18px;
+  color: #f5a623;
+  font-weight: bold;
+}
+
+.description-section {
+  margin-top: 20px;
+}
+
+.description-section h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+  color: #303133;
+}
+
+.description-section p {
+  font-size: 14px;
+  color: #606266;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* 预订面板 */
+.booking-panel {
+  flex: 0 0 350px;
+}
+
+.booking-panel h3 {
+  font-size: 18px;
+  margin: 0 0 20px;
+  color: #303133;
+}
+
+.price-display {
+  text-align: center;
+  padding: 20px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.price-display .price-label {
+  display: block;
+  font-size: 14px;
+  color: #909399;
+  margin-bottom: 8px;
+}
+
+.price-display .price-value {
+  font-size: 36px;
+  color: #f56c6c;
+  font-weight: bold;
+}
+
+.price-display .price-unit {
+  font-size: 14px;
+  color: #909399;
+}
+
+.booking-panel .booking-form .form-item {
+  margin-bottom: 20px;
+}
+
+.booking-panel .booking-form .form-item label {
+  display: block;
+  font-size: 14px;
+  color: #606266;
+  margin-bottom: 8px;
+}
+
+.booking-panel .booking-form .form-item .el-date-editor {
+  width: 100%;
+}
+
+.booking-panel .booking-btn {
+  width: 100%;
+}
+
+@media (max-width: 992px) {
+  .scenic-content {
+    flex-direction: column;
+  }
+
+  .booking-panel {
+    flex: none;
+  }
+
+  .scenic-images {
+    flex-direction: column;
+  }
+
+  .sub-images {
+    flex: none;
+    flex-direction: row;
+    height: 100px;
+  }
+
+  .main-image {
+    height: 250px;
+  }
+}

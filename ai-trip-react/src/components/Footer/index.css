@@ -1,0 +1,111 @@
+.footer {
+  background: #2c3e50;
+  color: #ecf0f1;
+  margin-top: 60px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-brand {
+  flex: 0 1 300px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.logo-icon {
+  font-size: 24px;
+  margin-right: 8px;
+}
+
+.logo-text {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.brand-desc {
+  color: #95a5a6;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.footer-links {
+  display: flex;
+  gap: 60px;
+}
+
+.link-group h4,
+.footer-contact h4 {
+  font-size: 16px;
+  margin-bottom: 16px;
+  color: #fff;
+}
+
+.link-group a {
+  display: block;
+  color: #95a5a6;
+  text-decoration: none;
+  margin-bottom: 8px;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.link-group a:hover {
+  color: #fff;
+}
+
+.footer-contact {
+  flex: 0 1 250px;
+}
+
+.footer-contact p {
+  color: #95a5a6;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.social-icon {
+  width: 36px;
+  height: 36px;
+  background: #34495e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.social-icon:hover {
+  background: #409eff;
+}
+
+.footer-bottom {
+  background: #1a252f;
+  padding: 20px;
+  text-align: center;
+}
+
+.footer-bottom p {
+  color: #7f8c8d;
+  font-size: 13px;
+  margin: 0;
+}

@@ -1,0 +1,6 @@
+com\trip\chat\mapper\ChatSessionMapper.class
+com\trip\chat\entity\ChatSession.class
+com\trip\chat\service\ChatService.class
+com\trip\chat\controller\ChatController.class
+com\trip\chat\service\impl\ChatServiceImpl.class
+com\trip\chat\ChatApplication.class

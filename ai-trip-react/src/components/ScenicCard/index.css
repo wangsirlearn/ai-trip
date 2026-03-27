@@ -1,0 +1,148 @@
+.scenic-card {
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.scenic-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.scenic-card .el-card__body {
+  padding: 0;
+}
+
+.scenic-card .card-content {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+}
+
+.scenic-card .card-image {
+  position: relative;
+  flex-shrink: 0;
+  width: 200px;
+  height: 150px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.scenic-card .card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scenic-card .level-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+}
+
+.scenic-card .card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.scenic-name {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0 0 8px;
+  color: #303133;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scenic-location {
+  display: flex;
+  align-items: center;
+  color: #909399;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.location-icon {
+  margin-right: 4px;
+}
+
+.scenic-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.scenic-meta .rating {
+  display: flex;
+  align-items: center;
+}
+
+.scenic-meta .el-rate {
+  font-size: 12px;
+}
+
+.rating-score {
+  margin-left: 4px;
+  color: #f5a623;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.opening-hours {
+  display: flex;
+  align-items: center;
+  color: #909399;
+  font-size: 13px;
+}
+
+.time-icon {
+  margin-right: 4px;
+}
+
+.scenic-card .card-price {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  padding-left: 16px;
+  border-left: 1px solid #ebeef5;
+}
+
+.scenic-card .price-value {
+  color: #f56c6c;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.scenic-card .price-unit {
+  color: #909399;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.book-btn {
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .scenic-card .card-content {
+    flex-direction: column;
+  }
+
+  .scenic-card .card-image {
+    width: 100%;
+    height: 180px;
+  }
+
+  .scenic-card .card-price {
+    align-items: flex-start;
+    padding-left: 0;
+    padding-top: 12px;
+    border-left: none;
+    border-top: 1px solid #ebeef5;
+  }
+}

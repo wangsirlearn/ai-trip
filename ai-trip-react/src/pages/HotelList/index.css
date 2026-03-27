@@ -1,0 +1,47 @@
+.hotel-list-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 0 8px;
+  color: #303133;
+}
+
+.page-header p {
+  color: #909399;
+  margin: 0;
+  font-size: 14px;
+}
+
+.filter-section {
+  margin-bottom: 24px;
+  display: flex;
+  gap: 16px;
+}
+
+.hotel-list .card-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+@media (max-width: 768px) {
+  .hotel-list .card-list {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="trip-common" />
+        <module name="trip-hotel" />
+        <module name="trip-merchant" />
+        <module name="trip-user" />
+        <module name="trip-order" />
+        <module name="trip-scenic" />
+        <module name="trip-gateway" />
+        <module name="trip-search" />
+        <module name="trip-chat" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="ai-trip" options="-parameters" />
+      <module name="trip-chat" options="-parameters" />
+      <module name="trip-common" options="-parameters" />
+      <module name="trip-gateway" options="-parameters" />
+      <module name="trip-hotel" options="-parameters" />
+      <module name="trip-merchant" options="-parameters" />
+      <module name="trip-order" options="-parameters" />
+      <module name="trip-scenic" options="-parameters" />
+      <module name="trip-search" options="-parameters" />
+      <module name="trip-user" options="-parameters" />
+    </option>
+  </component>
+</project>

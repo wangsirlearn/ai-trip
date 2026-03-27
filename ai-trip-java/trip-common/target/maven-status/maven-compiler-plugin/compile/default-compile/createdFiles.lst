@@ -1,0 +1,4 @@
+com\trip\common\exception\BusinessException.class
+com\trip\common\result\Result.class
+com\trip\common\utils\JwtUtils.class
+com\trip\common\constant\Constants.class

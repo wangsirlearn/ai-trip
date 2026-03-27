@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-chat/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-chat/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-common/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-common/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-gateway/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-gateway/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-hotel/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-hotel/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-merchant/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-merchant/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-order/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-order/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-scenic/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-scenic/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-search/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-search/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-user/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/trip-user/src/main/resources" charset="UTF-8" />
+  </component>
+</project>

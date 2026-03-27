@@ -1,0 +1,37 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: trip-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: trip-user
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/user/**
+        - id: trip-hotel
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/hotel/**
+        - id: trip-scenic
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/scenic/**
+        - id: trip-order
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/order/**
+        - id: trip-search
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/search/**
+        - id: trip-merchant
+          uri: http://localhost:8086
+          predicates:
+            - Path=/api/merchant/**
+        - id: trip-chat
+          uri: http://localhost:8087
+          predicates:
+            - Path=/api/chat/**

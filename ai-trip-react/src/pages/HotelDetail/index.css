@@ -1,0 +1,244 @@
+.hotel-detail-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* 酒店图片 */
+.hotel-images {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.main-image {
+  flex: 1;
+  height: 400px;
+}
+
+.main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sub-images {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 200px;
+}
+
+.sub-images img {
+  width: 100%;
+  height: calc(50% - 4px);
+  object-fit: cover;
+}
+
+/* 内容区 */
+.hotel-content {
+  display: flex;
+  gap: 24px;
+}
+
+/* 左侧信息 */
+.hotel-info {
+  flex: 1;
+}
+
+.info-header {
+  margin-bottom: 20px;
+}
+
+.info-header h1 {
+  font-size: 28px;
+  margin: 0 0 12px;
+  color: #303133;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rating .score {
+  font-size: 18px;
+  color: #f5a623;
+  font-weight: bold;
+}
+
+.facilities-section {
+  margin-top: 20px;
+}
+
+.facilities-section h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+  color: #303133;
+}
+
+.facilities-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 房型列表 */
+.rooms-section {
+  margin-top: 24px;
+}
+
+.rooms-section h2 {
+  font-size: 20px;
+  margin: 0 0 16px;
+  color: #303133;
+}
+
+.rooms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.room-card {
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 8px;
+}
+
+.room-card:hover {
+  border-color: #409eff;
+}
+
+.room-card.selected {
+  border-color: #409eff;
+  background: #ecf5ff;
+}
+
+.room-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.room-info h3 {
+  font-size: 16px;
+  margin: 0 0 8px;
+  color: #303133;
+}
+
+.room-info p {
+  font-size: 13px;
+  color: #909399;
+  margin: 0 0 8px;
+}
+
+.room-price {
+  text-align: right;
+}
+
+.room-price .price {
+  font-size: 24px;
+  color: #f56c6c;
+  font-weight: bold;
+}
+
+.room-price .unit {
+  font-size: 12px;
+  color: #909399;
+}
+
+/* 预订面板 */
+.booking-panel {
+  flex: 0 0 350px;
+}
+
+.booking-panel h3 {
+  font-size: 18px;
+  margin: 0 0 20px;
+  color: #303133;
+}
+
+.booking-form .form-item {
+  margin-bottom: 20px;
+}
+
+.booking-form .form-item label {
+  display: block;
+  font-size: 14px;
+  color: #606266;
+  margin-bottom: 8px;
+}
+
+.booking-form .form-item .el-date-editor,
+.booking-form .form-item .el-input-number {
+  width: 100%;
+}
+
+.price-info {
+  padding: 16px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: #606266;
+}
+
+.price-row.total {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #ebeef5;
+  font-size: 16px;
+  font-weight: bold;
+  color: #f56c6c;
+}
+
+.booking-btn {
+  width: 100%;
+}
+
+@media (max-width: 992px) {
+  .hotel-content {
+    flex-direction: column;
+  }
+
+  .booking-panel {
+    flex: none;
+  }
+
+  .hotel-images {
+    flex-direction: column;
+  }
+
+  .sub-images {
+    flex: none;
+    flex-direction: row;
+    height: 100px;
+  }
+
+  .main-image {
+    height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .room-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .room-price {
+    text-align: left;
+  }
+}

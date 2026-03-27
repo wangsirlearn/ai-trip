@@ -1,0 +1,86 @@
+.search-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.search-page .page-header {
+  margin-bottom: 24px;
+}
+
+.search-page .page-header h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 0 8px;
+  color: #303133;
+}
+
+.search-page .page-header p {
+  color: #909399;
+  margin: 0;
+  font-size: 14px;
+}
+
+/* 搜索结果标签 */
+.result-tabs {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  border-bottom: 2px solid #ebeef5;
+}
+
+.tab-item {
+  padding: 12px 24px;
+  font-size: 16px;
+  color: #606266;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.3s;
+}
+
+.tab-item:hover {
+  color: #409eff;
+}
+
+.tab-item.active {
+  color: #409eff;
+  border-bottom-color: #409eff;
+  font-weight: bold;
+}
+
+.tab-item .count {
+  font-size: 14px;
+  color: #909399;
+  margin-left: 4px;
+}
+
+/* 搜索结果列表 */
+.search-results .card-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.search-results .pagination-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.loading-wrapper {
+  text-align: center;
+  padding: 60px 0;
+}
+
+.loading-wrapper p {
+  color: #909399;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .search-results .card-list {
+    grid-template-columns: 1fr;
+  }
+}

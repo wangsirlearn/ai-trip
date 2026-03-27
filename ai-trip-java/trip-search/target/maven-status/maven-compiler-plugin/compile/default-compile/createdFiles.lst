@@ -1,0 +1,5 @@
+com\trip\search\entity\SearchDocument.class
+com\trip\search\service\impl\SearchServiceImpl.class
+com\trip\search\controller\SearchController.class
+com\trip\search\SearchApplication.class
+com\trip\search\service\SearchService.class

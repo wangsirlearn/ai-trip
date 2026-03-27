@@ -1,0 +1,42 @@
+.profile-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.profile-page .page-header {
+  margin-bottom: 24px;
+}
+
+.profile-page .page-header h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0 0 8px;
+  color: #303133;
+}
+
+.profile-page .page-header p {
+  color: #909399;
+  margin: 0;
+  font-size: 14px;
+}
+
+.profile-card {
+  padding: 20px;
+}
+
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #ebeef5;
+}
+
+.profile-form {
+  max-width: 400px;
+  margin: 0 auto;
+}

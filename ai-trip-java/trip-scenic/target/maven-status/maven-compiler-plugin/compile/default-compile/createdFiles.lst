@@ -1,0 +1,6 @@
+com\trip\scenic\controller\ScenicController.class
+com\trip\scenic\service\ScenicService.class
+com\trip\scenic\ScenicApplication.class
+com\trip\scenic\entity\Scenic.class
+com\trip\scenic\mapper\ScenicMapper.class
+com\trip\scenic\service\impl\ScenicServiceImpl.class
