@@ -24,20 +24,29 @@ export const getOrderList = (params) => {
 }
 
 // 支付订单
-export const payOrder = (data) => {
+export const payOrder = (orderNo) => {
   return request({
     url: '/order/pay',
     method: 'POST',
-    data
+    params: { orderNo }
   })
 }
 
 // 取消订单
-export const cancelOrder = (data) => {
+export const cancelOrder = (orderNo) => {
   return request({
     url: '/order/cancel',
     method: 'POST',
-    data
+    params: { orderNo }
+  })
+}
+
+// 确认订单
+export const confirmOrder = (orderNo) => {
+  return request({
+    url: '/order/confirm',
+    method: 'POST',
+    params: { orderNo }
   })
 }
 

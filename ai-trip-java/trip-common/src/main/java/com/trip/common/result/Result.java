@@ -10,11 +10,8 @@ import java.io.Serializable;
  */
 @Data
 public class Result<T> implements Serializable {
-    /** 状态码 200=成功 400=错误 401=未授权 500=服务器错误 */
     private int code;
-    /** 返回消息 */
-    private String msg;
-    /** 返回数据 */
+    private String message;
     private T data;
 
     /**
@@ -31,7 +28,7 @@ public class Result<T> implements Serializable {
     public static <T> Result<T> success(T data) {
         Result<T> result = new Result<>();
         result.setCode(200);
-        result.setMsg("success");
+        result.setMessage("success");
         result.setData(data);
         return result;
     }
@@ -44,7 +41,7 @@ public class Result<T> implements Serializable {
     public static <T> Result<T> error(int code, String msg) {
         Result<T> result = new Result<>();
         result.setCode(code);
-        result.setMsg(msg);
+        result.setMessage(msg);
         return result;
     }
 

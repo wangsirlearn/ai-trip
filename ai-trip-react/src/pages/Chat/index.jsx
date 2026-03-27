@@ -29,7 +29,7 @@ const Chat = () => {
 
   const initSession = async () => {
     try {
-      const res = await createChatSession({})
+      const res = await createChatSession()
       setSessionId(res.data.sessionId)
       setMessages([
         { type: 'system', content: '您好！我是AI旅行助手，有什么可以帮助您的吗？' }
@@ -40,7 +40,7 @@ const Chat = () => {
   }
 
   const handleSend = async () => {
-    if (!inputMessage.trim() || loading) return
+    if (!inputMessage.trim() || loading || !sessionId) return
     
     const userMessage = inputMessage.trim()
     setInputMessage('')
@@ -48,10 +48,7 @@ const Chat = () => {
     setLoading(true)
 
     try {
-      const res = await sendChatMessage({
-        sessionId,
-        message: userMessage
-      })
+      const res = await sendChatMessage(sessionId, userMessage)
       setMessages(prev => [...prev, { type: 'assistant', content: res.data.reply }])
     } catch (error) {
       console.error('发送消息失败:', error)

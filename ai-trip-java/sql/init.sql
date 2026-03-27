@@ -13,12 +13,21 @@ CREATE TABLE IF NOT EXISTS `user` (
     `email` VARCHAR(50) DEFAULT NULL COMMENT '邮箱',
     `avatar` VARCHAR(255) DEFAULT NULL COMMENT '头像',
     `role` TINYINT DEFAULT 0 COMMENT '角色: 0普通用户 1商家 2管理员',
+    `vip_level` TINYINT DEFAULT 0 COMMENT 'VIP等级: 0普通用户 1铜牌 2银牌 3金牌 4钻石',
+    `vip_expire_time` DATETIME DEFAULT NULL COMMENT 'VIP过期时间',
     `points` INT DEFAULT 0 COMMENT '积分',
     `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (`id`),
     UNIQUE KEY `uk_username` (`username`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户表';
+
+-- 插入测试数据 - 添加VIP用户
+INSERT INTO `user` (`username`, `password`, `phone`, `role`, `vip_level`) VALUES 
+('vip_bronze', '123456', '13800000003', 0, 1),
+('vip_silver', '123456', '13800000004', 0, 2),
+('vip_gold', '123456', '13800000005', 0, 3),
+('vip_diamond', '123456', '13800000006', 0, 4);
 
 -- 酒店表
 CREATE TABLE IF NOT EXISTS `hotel` (
@@ -147,3 +156,55 @@ INSERT INTO `scenic` (`name`, `city`, `level`, `description`, `opening_hours`, `
 ('上海迪士尼乐园', '上海', '5A', '中国大陆第一个迪士尼主题乐园', '08:30-20:30', 4.7, 475.00, 2),
 ('东方明珠广播电视塔', '上海', '5A', '上海地标性建筑', '08:00-21:30', 4.5, 199.00, 2),
 ('西湖', '杭州', '5A', '世界文化遗产', '全天开放', 4.8, 0.00, 2);
+
+-- 景点秒杀表
+CREATE TABLE IF NOT EXISTS `scenic_flash_sale` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
+    `scenic_id` BIGINT NOT NULL COMMENT '景点ID',
+    `scenic_name` VARCHAR(100) NOT NULL COMMENT '景点名称',
+    `city` VARCHAR(50) DEFAULT NULL COMMENT '城市',
+    `original_price` DECIMAL(10,2) NOT NULL COMMENT '原价',
+    `sale_price` DECIMAL(10,2) NOT NULL COMMENT '秒杀价',
+    `total_inventory` INT NOT NULL COMMENT '总库存',
+    `remaining_inventory` INT NOT NULL COMMENT '剩余库存',
+    `vip_only` TINYINT DEFAULT 0 COMMENT '是否VIP专享 0否 1是',
+    `vip_min_level` TINYINT DEFAULT 0 COMMENT 'VIP最低等级要求',
+    `vip_inventory` INT DEFAULT 0 COMMENT 'VIP专享库存',
+    `vip_remaining_inventory` INT DEFAULT 0 COMMENT 'VIP剩余库存',
+    `limit_per_user` INT DEFAULT 1 COMMENT '每人限购数量',
+    `vip_limit_per_user` INT DEFAULT 3 COMMENT 'VIP限购数量',
+    `start_time` DATETIME NOT NULL COMMENT '开始时间',
+    `end_time` DATETIME NOT NULL COMMENT '结束时间',
+    `status` TINYINT DEFAULT 0 COMMENT '状态 0未开始 1进行中 2已结束',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (`id`),
+    KEY `idx_scenic_id` (`scenic_id`),
+    KEY `idx_start_time` (`start_time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='景点秒杀表';
+
+-- 秒杀订单表
+CREATE TABLE IF NOT EXISTS `flash_sale_order` (
+    `id` BIGINT NOT NULL AUTO_INCREMENT COMMENT '主键',
+    `flash_sale_id` BIGINT NOT NULL COMMENT '秒杀活动ID',
+    `user_id` BIGINT NOT NULL COMMENT '用户ID',
+    `user_vip_level` TINYINT DEFAULT 0 COMMENT '购买时VIP等级',
+    `scenic_id` BIGINT NOT NULL COMMENT '景点ID',
+    `scenic_name` VARCHAR(100) NOT NULL COMMENT '景点名称',
+    `quantity` INT NOT NULL COMMENT '购买数量',
+    `price` DECIMAL(10,2) NOT NULL COMMENT '购买价格',
+    `order_no` VARCHAR(32) NOT NULL COMMENT '订单编号',
+    `status` TINYINT DEFAULT 0 COMMENT '状态 0待支付 1已支付 2已取消 3已退款',
+    `pay_time` DATETIME DEFAULT NULL COMMENT '支付时间',
+    `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    `update_time` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `uk_user_flash` (`user_id`, `flash_sale_id`),
+    KEY `idx_order_no` (`order_no`),
+    KEY `idx_user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='秒杀订单表';
+
+-- 插入测试数据 - 景点秒杀
+INSERT INTO `scenic_flash_sale` (`scenic_id`, `scenic_name`, `city`, `original_price`, `sale_price`, `total_inventory`, `remaining_inventory`, `limit_per_user`, `start_time`, `end_time`, `status`) VALUES
+(1, '上海迪士尼乐园', '上海', 475.00, 299.00, 100, 100, 2, '2026-05-01 10:00:00', '2026-05-03 22:00:00', 0),
+(2, '东方明珠广播电视塔', '上海', 199.00, 99.00, 200, 200, 1, '2026-05-01 10:00:00', '2026-05-03 22:00:00', 0);

@@ -16,9 +16,3 @@ public class LoginDTO {
     private String phone;
 }
 
-@Data
-class RegisterDTO {
-    private String username;
-    private String password;
-    private String phone;
-}

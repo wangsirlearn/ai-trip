@@ -13,8 +13,10 @@ import java.util.Map;
  */
 public class JwtUtils {
 
+    /** 固定密钥（生产环境应使用环境变量配置） */
+    private static final String SECRET_KEY = System.getProperty("jwt.secret.key", "ai-trip-jwt-secret-key-2024!!");
     /** 生成HS256算法的密钥 */
-    private static final SecretKey KEY = Keys.secretKeyFor(io.jsonwebtoken.SignatureAlgorithm.HS256);
+    private static final SecretKey KEY = Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
     /** Token有效期：24小时（毫秒） */
     private static final long EXPIRE = 24 * 60 * 60 * 1000L;
 
@@ -44,6 +46,7 @@ public class JwtUtils {
 
     /**
      * 解析Token
+     * 自动检验Token的签名和有效期
      * @param token JWT Token字符串
      * @return Claims对象（包含用户信息）
      */
@@ -72,22 +75,12 @@ public class JwtUtils {
      * 从Token中获取用户名
      * @param token JWT Token字符串
      * @return 用户名
+     *
+     *
      */
     public static String getUsername(String token) {
         return parseToken(token).get("username", String.class);
     }
 
-    /**
-     * 检查Token是否过期
-     * @param token JWT Token字符串
-     * @return true=已过期 false=未过期
-     */
-    public static boolean isExpired(String token) {
-        try {
-            Date expiration = parseToken(token).getExpiration();
-            return expiration.before(new Date());
-        } catch (Exception e) {
-            return true;
-        }
-    }
+
 }

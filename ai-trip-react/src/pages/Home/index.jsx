@@ -13,14 +13,9 @@ const Home = () => {
   const [searchKeyword, setSearchKeyword] = useState('')
   const [hotels, setHotels] = useState([])
   const [scenics, setScenics] = useState([])
+  const [scenicBanners, setScenicBanners] = useState([])
   const [hotWords, setHotWords] = useState([])
   const [loading, setLoading] = useState(true)
-
-  const banners = [
-    { id: 1, image: 'https://picsum.photos/1200/400?random=1', title: '探索最美中国' },
-    { id: 2, image: 'https://picsum.photos/1200/400?random=2', title: '精选酒店' },
-    { id: 3, image: 'https://picsum.photos/1200/400?random=3', title: '热门景点' }
-  ]
 
   const cities = ['上海', '北京', '杭州', '广州', '深圳', '成都', '西安', '三亚']
 
@@ -33,12 +28,15 @@ const Home = () => {
     try {
       const [hotelRes, scenicRes, hotRes] = await Promise.all([
         getHotelList({ page: 1, size: 6 }),
-        getScenicList({ page: 1, size: 6 }),
+        getScenicList({ page: 1, size: 10 }),
         getHotWords()
       ])
       
       if (hotelRes.data?.list) setHotels(hotelRes.data.list)
-      if (scenicRes.data?.list) setScenics(scenicRes.data.list)
+      if (scenicRes.data?.list) {
+        setScenics(scenicRes.data.list)
+        setScenicBanners(scenicRes.data.list.slice(0, 5))
+      }
       if (hotRes.data) setHotWords(hotRes.data)
     } catch (error) {
       console.error('加载数据失败:', error)
@@ -53,23 +51,58 @@ const Home = () => {
     }
   }
 
-  const handleCitySearch = (city) => {
-    navigate(`/search?keyword=${encodeURIComponent(city)}`)
+  const handleScenicClick = (scenicId) => {
+    navigate(`/scenic/${scenicId}`)
   }
 
   return (
     <div className="home">
-      <Carousel autoplay className="home-banner">
-        {banners.map((banner) => (
-          <div key={banner.id}>
-            <div className="banner-item" style={{ backgroundImage: `url(${banner.image})` }}>
+      <Carousel autoplay className="home-banner" effect="fade">
+        {scenicBanners.length > 0 ? scenicBanners.map((scenic, index) => (
+          <div key={scenic.id || index}>
+            <div 
+              className="banner-item" 
+              style={{ 
+                backgroundImage: `url(${scenic.images?.[0] || scenic.image || 'https://picsum.photos/1200/450?random=' + index})` 
+              }}
+            >
+              {/* 海洋沙滩装饰 */}
+              <span className="sun-bg">☀️</span>
+              <span className="coconut-tree-bg left">🌴</span>
+              <span className="coconut-tree-bg right">🌴</span>
+              <span className="sailboat-bg s1">⛵</span>
+              <span className="sailboat-bg s2">🚤</span>
+              <span className="seagull s1">🕊️</span>
+              <span className="seagull s2">🕊️</span>
+              
+              <div className="floating-shapes">
+                <div className="shape shape-1"></div>
+                <div className="shape shape-2"></div>
+                <div className="shape shape-3"></div>
+                <div className="shape shape-4"></div>
+              </div>
+              <div className="wave-decoration"></div>
+              <div className="banner-content" onClick={() => handleScenicClick(scenic.id)} style={{ cursor: 'pointer' }}>
+                <h1>{scenic.name}</h1>
+                <p>{scenic.city} · {scenic.level} · 评分 {scenic.rating}</p>
+                <span className="scenic-price">¥{scenic.ticketPrice}起</span>
+              </div>
+            </div>
+          </div>
+        )) : (
+          <div>
+            <div className="banner-item" style={{ backgroundImage: `url(https://picsum.photos/1200/450?random=1)` }}>
+              <span className="sun-bg">☀️</span>
+              <span className="coconut-tree-bg left">🌴</span>
+              <span className="coconut-tree-bg right">🌴</span>
+              <div className="wave-decoration"></div>
               <div className="banner-content">
-                <h1>{banner.title}</h1>
+                <h1>探索最美中国</h1>
                 <p>开启您的智能旅行之旅</p>
               </div>
             </div>
           </div>
-        ))}
+        )}
       </Carousel>
 
       <div className="search-section">
@@ -90,7 +123,7 @@ const Home = () => {
               key={city}
               className="city-tag"
               color="blue"
-              onClick={() => handleCitySearch(city)}
+              onClick={() => navigate(`/search?keyword=${encodeURIComponent(city)}`)}
               style={{ cursor: 'pointer' }}
             >
               {city}
@@ -106,7 +139,7 @@ const Home = () => {
                 key={index}
                 className="word-tag"
                 color="orange"
-                onClick={() => handleCitySearch(item.word)}
+                onClick={() => navigate(`/search?keyword=${encodeURIComponent(item.word)}`)}
                 style={{ cursor: 'pointer' }}
               >
                 {item.word}
@@ -161,6 +194,9 @@ const Home = () => {
       </section>
 
       <section className="section features-section">
+        <span className="shell-decor s1">🐚</span>
+        <span className="shell-decor s2">🐚</span>
+        <div className="sand-decoration"></div>
         <div className="section-header">
           <h2 className="section-title">为什么选择AI旅行</h2>
         </div>

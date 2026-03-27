@@ -6,13 +6,33 @@ import java.util.Map;
 
 public interface MerchantService extends IService<Merchant> {
     
-    String register(String name, String phone, String email);
+    /**
+     * 商家入驻注册
+     */
+    String register(Long userId, String name, String phone, String email);
     
-    Merchant getInfo(Long userId);
+    /**
+     * 根据userId获取商家ID
+     */
+    Long getMerchantIdByUserId(Long userId);
     
-    Map<String, Object> getStatistics(Long merchantId);
+    /**
+     * 获取商家信息
+     */
+    Map<String, Object> getInfo(Long merchantId);
     
-    Map<String, Object> getOrders(Long merchantId, int page, int size);
+    /**
+     * 获取经营统计
+     */
+    Map<String, Object> getStatistics(Long merchantId, String token);
     
-    String handleOrder(String orderNo, Integer action);
+    /**
+     * 获取商家订单列表
+     */
+    Map<String, Object> getOrders(Long merchantId, String token, int page, int size);
+    
+    /**
+     * 处理订单
+     */
+    String handleOrder(String orderNo, Integer action, Long merchantId, String token);
 }

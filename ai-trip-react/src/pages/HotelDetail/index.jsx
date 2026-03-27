@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { Card, Button, Rate, Tag, DatePicker, InputNumber, Descriptions, Empty, message } from 'antd'
-import { getHotelDetail, getHotelRooms } from '@/api/hotel'
-import { createOrder } from '@/api/order'
-import { formatMoney, formatRating, parseJsonArray, formatDate } from '@/utils'
+import { Card, Button, Rate, Tag, DatePicker, InputNumber, Input, Descriptions, Empty, message } from 'antd'
+import { getHotelDetail, getHotelRooms, bookHotel } from '@/api/hotel'
+import { formatMoney, formatRating, parseJsonArray } from '@/utils'
 import './index.css'
 
 const { RangePicker } = DatePicker
@@ -17,6 +16,8 @@ const HotelDetail = () => {
   const [selectedRoom, setSelectedRoom] = useState(null)
   const [dateRange, setDateRange] = useState([])
   const [nights, setNights] = useState(1)
+  const [guestName, setGuestName] = useState('')
+  const [guestPhone, setGuestPhone] = useState('')
 
   useEffect(() => {
     loadData()
@@ -49,6 +50,15 @@ const HotelDetail = () => {
     return 0
   }
 
+  const formatDate = (date) => {
+    if (!date) return ''
+    const d = new Date(date)
+    const year = d.getFullYear()
+    const month = String(d.getMonth() + 1).padStart(2, '0')
+    const day = String(d.getDate()).padStart(2, '0')
+    return `${year}-${month}-${day}`
+  }
+
   const handleBooking = async () => {
     if (!selectedRoom) {
       message.warning('请选择房型')
@@ -58,14 +68,19 @@ const HotelDetail = () => {
       message.warning('请选择入住日期')
       return
     }
+    if (!guestName || !guestPhone) {
+      message.warning('请填写入住人信息')
+      return
+    }
     try {
-      const res = await createOrder({
-        type: 1,
-        targetId: hotel.id,
-        targetName: hotel.name,
-        checkInDate: formatDate(dateRange[0], 'YYYY-MM-DD'),
-        nights: nights,
-        totalAmount: calculateTotal()
+      await bookHotel({
+        hotelId: hotel.id,
+        roomId: selectedRoom.id,
+        checkInDate: formatDate(dateRange[0]),
+        checkOutDate: formatDate(dateRange[1]),
+        roomCount: 1,
+        guestName: guestName,
+        guestPhone: guestPhone
       })
       message.success('预订成功')
       navigate('/orders')
@@ -187,6 +202,14 @@ const HotelDetail = () => {
               <div className="form-item">
                 <label>入住晚数</label>
                 <InputNumber value={nights} min={1} max={30} onChange={(val) => setNights(val)} />
+              </div>
+              <div className="form-item">
+                <label>入住人姓名</label>
+                <Input placeholder="请输入入住人姓名" value={guestName} onChange={(e) => setGuestName(e.target.value)} />
+              </div>
+              <div className="form-item">
+                <label>入住人电话</label>
+                <Input placeholder="请输入入住人电话" value={guestPhone} onChange={(e) => setGuestPhone(e.target.value)} />
               </div>
               {selectedRoom && (
                 <div className="price-info">

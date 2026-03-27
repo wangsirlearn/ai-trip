@@ -1,37 +1,85 @@
 server:
-  port: 8080
+  port: 80
 
 spring:
+  config:
+    import: "optional:nacos:${NACOS_SERVER:127.0.0.1:8848}"
   application:
     name: trip-gateway
+  main:
+    web-application-type: reactive
   cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_SERVER:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:public}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+      config:
+        enabled: true
+        server-addr: ${NACOS_SERVER:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:public}
+        group: ${NACOS_GROUP:DEFAULT_GROUP}
+        file-extension: yml
     gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
       routes:
         - id: trip-user
-          uri: http://localhost:8081
+          uri: lb://trip-user
           predicates:
             - Path=/api/user/**
+          filters:
+            - StripPrefix=1
         - id: trip-hotel
-          uri: http://localhost:8082
+          uri: lb://trip-hotel
           predicates:
             - Path=/api/hotel/**
+          filters:
+            - StripPrefix=1
         - id: trip-scenic
-          uri: http://localhost:8083
+          uri: lb://trip-scenic
           predicates:
             - Path=/api/scenic/**
+          filters:
+            - StripPrefix=1
         - id: trip-order
-          uri: http://localhost:8084
+          uri: lb://trip-order
           predicates:
             - Path=/api/order/**
+          filters:
+            - StripPrefix=1
         - id: trip-search
-          uri: http://localhost:8085
+          uri: lb://trip-search
           predicates:
             - Path=/api/search/**
+          filters:
+            - StripPrefix=1
         - id: trip-merchant
-          uri: http://localhost:8086
+          uri: lb://trip-merchant
           predicates:
             - Path=/api/merchant/**
+          filters:
+            - StripPrefix=1
         - id: trip-chat
-          uri: http://localhost:8087
+          uri: lb://trip-chat
           predicates:
             - Path=/api/chat/**
+          filters:
+            - StripPrefix=1
+
+# filters: rewritepath 这会把所有路径映射到lb://trip-user 可使用路径重写 最后发送的请求路径为/xxx
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG

@@ -10,11 +10,12 @@ const Footer = () => {
 
   return (
     <footer className="footer">
+      <div className="footer-wave"></div>
       <div className="footer-content">
         {/* 左侧：品牌信息 */}
         <div className="footer-brand">
           <div className="brand-logo">
-            <span className="logo-icon">✈</span>
+            <span className="logo-icon">⛵</span>
             <span className="logo-text">AI旅行</span>
           </div>
           <p className="brand-desc">智能旅行平台，为您提供一站式旅游服务</p>

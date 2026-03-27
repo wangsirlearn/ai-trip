@@ -1,6 +1,7 @@
 package com.trip.user.service.impl;
 
 import cn.hutool.core.util.StrUtil;
+import cn.hutool.crypto.digest.DigestUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.trip.common.exception.BusinessException;
@@ -21,7 +22,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
         
         LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(User::getUsername, username).eq(User::getPassword, password);
+        wrapper.eq(User::getUsername, username).eq(User::getPassword, DigestUtil.md5Hex(password));
         User user = this.getOne(wrapper);
         
         if (user == null) {
@@ -47,7 +48,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         
         User user = new User();
         user.setUsername(username);
-        user.setPassword(password);
+        user.setPassword(DigestUtil.md5Hex(password));
         user.setPhone(phone);
         user.setRole(0);
         user.setPoints(0);
@@ -62,5 +63,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
         user.setPassword(null);
         return user;
+    }
+
+    @Override
+    public User getUserById(Long userId) {
+        return this.getById(userId);
     }
 }

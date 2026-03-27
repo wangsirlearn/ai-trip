@@ -9,13 +9,11 @@ import java.util.List;
  */
 public interface ScenicService extends IService<Scenic> {
     
-    /**
-     * 分页查询景点列表
-     */
     List<Scenic> listScenics(String city, int page, int size);
     
-    /**
-     * 获取景点详情
-     */
     Scenic getScenicDetail(Long id);
+    
+    java.util.Map<String, Object> bookTicket(Long scenicId);
+    
+    String verifyTicket(String code);
 }

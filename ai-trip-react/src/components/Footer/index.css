@@ -1,7 +1,37 @@
 .footer {
-  background: #2c3e50;
-  color: #ecf0f1;
+  background: linear-gradient(180deg, #3d2e1f 0%, #5c4632 50%, #7a6045 100%);
+  color: #f5ebe0;
   margin-top: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 沙滩装饰 */
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #d4a574, #f5ebe0, #d4a574);
+}
+
+/* 波浪装饰 */
+.footer-wave {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 200%;
+  height: 30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,0V46.29c47,22.22,103,22.22,150,0,47-22.22,103-22.22,150,0s103,22.22,150,0c47-22.22,103-22.22,150,0s103,22.22,150,0c47-22.22,103-22.22,150,0s103,22.22,150,0c47-22.22,103-22.22,150,0V0H0Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+  background-size: 600px 30px;
+  animation: footerWave 20s linear infinite;
+}
+
+@keyframes footerWave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .footer-content {
@@ -25,8 +55,14 @@
 }
 
 .logo-icon {
-  font-size: 24px;
+  font-size: 28px;
   margin-right: 8px;
+  animation: boatFloat 3s ease-in-out infinite;
+}
+
+@keyframes boatFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 .logo-text {
@@ -35,7 +71,7 @@
 }
 
 .brand-desc {
-  color: #95a5a6;
+  color: rgba(245, 235, 224, 0.85);
   font-size: 14px;
   line-height: 1.6;
 }
@@ -49,12 +85,12 @@
 .footer-contact h4 {
   font-size: 16px;
   margin-bottom: 16px;
-  color: #fff;
+  color: #f5ebe0;
 }
 
 .link-group a {
   display: block;
-  color: #95a5a6;
+  color: rgba(245, 235, 224, 0.8);
   text-decoration: none;
   margin-bottom: 8px;
   font-size: 14px;
@@ -70,7 +106,7 @@
 }
 
 .footer-contact p {
-  color: #95a5a6;
+  color: rgba(245, 235, 224, 0.8);
   font-size: 14px;
   margin-bottom: 8px;
 }
@@ -84,28 +120,29 @@
 .social-icon {
   width: 36px;
   height: 36px;
-  background: #34495e;
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 14px;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: all 0.3s;
 }
 
 .social-icon:hover {
-  background: #409eff;
+  background: #d4a574;
+  transform: translateY(-3px);
 }
 
 .footer-bottom {
-  background: #1a252f;
+  background: rgba(0, 0, 0, 0.15);
   padding: 20px;
   text-align: center;
 }
 
 .footer-bottom p {
-  color: #7f8c8d;
+  color: rgba(245, 235, 224, 0.7);
   font-size: 13px;
   margin: 0;
 }

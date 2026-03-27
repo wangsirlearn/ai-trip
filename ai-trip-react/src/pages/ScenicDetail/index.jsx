@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { Card, Button, Rate, Tag, DatePicker, Descriptions, Empty, message } from 'antd'
 import { getScenicDetail, bookScenicTicket } from '@/api/scenic'
-import { createOrder } from '@/api/order'
-import { formatMoney, formatRating, parseJsonArray, formatDate } from '@/utils'
+import { formatMoney, formatRating, parseJsonArray } from '@/utils'
 import './index.css'
 
 const ScenicDetail = () => {
@@ -30,6 +29,15 @@ const ScenicDetail = () => {
     }
   }
 
+  const formatDate = (date) => {
+    if (!date) return ''
+    const d = new Date(date)
+    const year = d.getFullYear()
+    const month = String(d.getMonth() + 1).padStart(2, '0')
+    const day = String(d.getDate()).padStart(2, '0')
+    return `${year}-${month}-${day}`
+  }
+
   const handleBooking = async () => {
     if (!bookingDate) {
       message.warning('请选择游玩日期')
@@ -37,17 +45,7 @@ const ScenicDetail = () => {
     }
     setBookingLoading(true)
     try {
-      const orderRes = await createOrder({
-        type: 2,
-        targetId: scenic.id,
-        targetName: scenic.name,
-        checkInDate: formatDate(bookingDate, 'YYYY-MM-DD'),
-        nights: 1,
-        totalAmount: scenic.ticketPrice
-      })
-      
-      await bookScenicTicket({ scenicId: scenic.id })
-      
+      await bookScenicTicket(scenic.id)
       message.success('预订成功')
       navigate('/orders')
     } catch (error) {

@@ -2,8 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(90deg, #d4a574 0%, #c4956a 50%, #b8895f 100%);
+  box-shadow: 0 4px 20px rgba(180, 140, 100, 0.25);
 }
 
 .header-content {
@@ -58,10 +58,11 @@
   padding: 8px 16px;
   border-radius: 20px;
   transition: all 0.3s;
+  font-weight: 500;
 }
 
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .header-user {
@@ -80,7 +81,7 @@
 }
 
 .user-info:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.25);
 }
 
 .user-name {
@@ -97,12 +98,12 @@
 }
 
 .auth-buttons .ant-btn-primary {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.25);
   border-color: rgba(255, 255, 255, 0.5);
 }
 
 .auth-buttons .ant-btn-primary:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.35);
 }
 
 .auth-buttons .ant-btn:not(.ant-btn-primary) {

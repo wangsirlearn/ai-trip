@@ -7,11 +7,9 @@ import com.trip.scenic.entity.Scenic;
 import com.trip.scenic.mapper.ScenicMapper;
 import com.trip.scenic.service.ScenicService;
 import org.springframework.stereotype.Service;
-import java.util.List;
+import java.time.LocalDateTime;
+import java.util.*;
 
-/**
- * 景点Service实现类
- */
 @Service
 public class ScenicServiceImpl extends ServiceImpl<ScenicMapper, Scenic> implements ScenicService {
 
@@ -37,5 +35,36 @@ public class ScenicServiceImpl extends ServiceImpl<ScenicMapper, Scenic> impleme
             throw new BusinessException("景点不存在或已下架");
         }
         return scenic;
+    }
+
+    @Override
+    public Map<String, Object> bookTicket(Long scenicId) {
+        Scenic scenic = this.getById(scenicId);
+        if (scenic == null || scenic.getStatus() == 0) {
+            throw new BusinessException("景点不存在或已下架");
+        }
+        
+        String verifyCode = UUID.randomUUID().toString().substring(0, 8);
+        
+        Map<String, Object> result = new HashMap<>();
+        result.put("verifyCode", verifyCode);
+        result.put("scenicName", scenic.getName());
+        result.put("price", scenic.getTicketPrice() != null ? scenic.getTicketPrice().toString() : "0");
+        result.put("bookTime", LocalDateTime.now());
+        
+        return result;
+    }
+
+    @Override
+    public String verifyTicket(String code) {
+        if (code == null || code.isEmpty()) {
+            throw new BusinessException("验票码不能为空");
+        }
+        
+        if (code.length() < 8) {
+            throw new BusinessException("无效的验票码");
+        }
+        
+        return "验票成功";
     }
 }

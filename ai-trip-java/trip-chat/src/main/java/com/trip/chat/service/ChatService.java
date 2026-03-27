@@ -9,7 +9,7 @@ public interface ChatService extends IService<ChatSession> {
     
     ChatSession getSession(String sessionId);
     
-    void updateMessages(String sessionId, String messages);
-    
     void closeSession(String sessionId);
+    
+    String sendMessage(String sessionId, String message);
 }

@@ -6,11 +6,11 @@ import request from './index'
  */
 
 // 创建会话
-export const createChatSession = (data) => {
+export const createChatSession = (userId) => {
   return request({
     url: '/chat/session/create',
     method: 'POST',
-    data
+    params: { userId }
   })
 }
 
@@ -31,10 +31,10 @@ export const closeChatSession = (sessionId) => {
 }
 
 // 发送消息
-export const sendChatMessage = (data) => {
+export const sendChatMessage = (sessionId, message) => {
   return request({
     url: '/chat/send',
     method: 'POST',
-    data
+    params: { sessionId, message }
   })
 }

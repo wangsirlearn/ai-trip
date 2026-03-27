@@ -20,8 +20,10 @@ public class Order {
     private Long id;
     /** 订单编号（唯一） */
     private String orderNo;
-    /** 用户ID */
+    /** 用户ID（下单用户） */
     private Long userId;
+    /** 商家ID（订单所属商家） */
+    private Long merchantId;
     /** 业务类型 1=酒店 2=景点 */
     private Integer type;
     /** 目标ID（酒店ID或景点ID） */
@@ -40,6 +42,8 @@ public class Order {
     private LocalDateTime createTime;
     /** 支付时间 */
     private LocalDateTime payTime;
+    /** 使用时间 */
+    private LocalDateTime useTime;
     /** 更新时间 */
     private LocalDateTime updateTime;
 }

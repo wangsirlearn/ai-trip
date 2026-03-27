@@ -23,11 +23,11 @@ export const getScenicDetail = (id) => {
 }
 
 // 预订门票
-export const bookScenicTicket = (data) => {
+export const bookScenicTicket = (scenicId) => {
   return request({
     url: '/scenic/book',
     method: 'POST',
-    data
+    params: { scenicId }
   })
 }
 
@@ -35,6 +35,59 @@ export const bookScenicTicket = (data) => {
 export const verifyTicket = (code) => {
   return request({
     url: `/scenic/verify/${code}`,
+    method: 'GET'
+  })
+}
+
+// ==================== 秒杀相关 ====================
+
+// 获取景点秒杀活动列表
+export const getFlashSales = () => {
+  return request({
+    url: '/scenic/flash/sales',
+    method: 'GET'
+  })
+}
+
+// 获取秒杀活动详情
+export const getFlashSaleDetail = (id) => {
+  return request({
+    url: `/scenic/flash/${id}`,
+    method: 'GET'
+  })
+}
+
+// 参与秒杀
+export const seckill = (flashSaleId, quantity) => {
+  return request({
+    url: '/scenic/flash/seckill',
+    method: 'POST',
+    params: { flashSaleId, quantity }
+  })
+}
+
+// 支付秒杀订单
+export const payFlashSaleOrder = (orderNo) => {
+  return request({
+    url: '/scenic/flash/order/pay',
+    method: 'POST',
+    params: { orderNo }
+  })
+}
+
+// 取消秒杀订单
+export const cancelFlashSaleOrder = (orderNo) => {
+  return request({
+    url: '/scenic/flash/order/cancel',
+    method: 'POST',
+    params: { orderNo }
+  })
+}
+
+// 获取用户秒杀订单
+export const getUserFlashSaleOrders = () => {
+  return request({
+    url: '/scenic/flash/orders',
     method: 'GET'
   })
 }

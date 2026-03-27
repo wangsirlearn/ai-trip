@@ -21,12 +21,27 @@ public interface OrderService extends IService<Order> {
     List<Order> listUserOrders(Long userId, Integer status, int page, int size);
     
     /**
-     * 支付订单
+     * 商家获取订单列表
      */
-    void payOrder(String orderNo);
+    List<Order> listMerchantOrders(Long merchantId, Integer status, int page, int size);
     
     /**
-     * 取消订单
+     * 支付订单（带用户验证）
      */
-    void cancelOrder(String orderNo);
+    void payOrder(String orderNo, Long userId);
+    
+    /**
+     * 取消订单（带用户验证）
+     */
+    void cancelOrder(String orderNo, Long userId);
+    
+    /**
+     * 确认订单（商家确认）
+     */
+    void confirmOrder(String orderNo, Long userId);
+    
+    /**
+     * 获取订单详情（带用户验证）
+     */
+    Order getOrderDetail(Long orderId, Long userId);
 }
