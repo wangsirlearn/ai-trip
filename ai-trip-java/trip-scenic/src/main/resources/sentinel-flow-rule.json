@@ -1,0 +1,57 @@
+# Sentinel限流规则配置
+# 文件位置: nacos配置中心或classpath:sentinel/
+
+[
+  {
+    "resource": "flashSales",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 100,
+    "strategy": "direct",
+    "controlBehavior": 2,
+    "maxQueueingTimeMs": 500,
+    "clusterMode": false
+  },
+  {
+    "resource": "seckill",
+    "limitApp": "default", 
+    "grade": 1,
+    "count": 50,
+    "strategy": "direct",
+    "controlBehavior": 2,
+    "maxQueueingTimeMs": 500,
+    "clusterMode": false
+  },
+  {
+    "resource": "seckill_vip",
+    "limitApp": "default",
+    "grade": 1,
+    "count": 200,
+    "strategy": "direct", 
+    "controlBehavior": 2,
+    "maxQueueingTimeMs": 500,
+    "clusterMode": false
+  }
+]
+
+---
+# Sentinel熔断规则配置
+[
+  {
+    "resource": "seckill",
+    "grade": 2,
+    "count": 10,
+    "timeWindow": 10,
+    "minRequestAmount": 5,
+    "statIntervalMs": 5000,
+    "threshold": 0.5
+  }
+]
+
+---
+# Sentinel系统规则配置
+{
+  "QPS": 500,
+  "avgLoad": 10,
+  "maxTemp": 10
+}
